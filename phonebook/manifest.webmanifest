@@ -1,0 +1,21 @@
+{
+  "name": "掌上号簿 · 电话通讯录",
+  "short_name": "掌上号簿",
+  "description": "单位内部电话通讯录：部门、人员、分机、直线查询与一键拨号，支持增删改、导入导出与离线使用。",
+  "lang": "zh-CN",
+  "start_url": "./index.html#/home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f8",
+  "theme_color": "#122a66",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "查号", "short_name": "查号", "url": "./index.html#/search", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "部门", "short_name": "部门", "url": "./index.html#/depts", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

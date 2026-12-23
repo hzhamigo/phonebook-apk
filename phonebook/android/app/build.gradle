@@ -1,0 +1,55 @@
+// 掌上号簿 · 安卓壳工程（WebView 封装）
+// 网页资源来自上一级目录（phonebook/），构建前自动同步到 assets/www，不需要手动复制。
+plugins {
+    id 'com.android.application'
+}
+
+def webRoot = rootProject.projectDir.parentFile                                  // 即 phonebook/ 目录
+def webAssetsOut = layout.buildDirectory.dir('generated/webassets').get().asFile // 生成目录（含 www/ 子目录）
+
+android {
+    namespace 'com.srim.phonebook'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.srim.phonebook'
+        minSdk 23
+        targetSdk 34
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // 内部分发试用：默认沿用 debug 签名，安装即可用；正式对外发布请替换为自己的签名配置
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [webAssetsOut]
+        }
+    }
+}
+
+/* 把 H5 应用同步进 assets/www（每次构建自动执行） */
+tasks.register('syncWebAssets', Copy) {
+    from(webRoot) {
+        include 'index.html', 'manifest.webmanifest', 'sw.js', 'css/**', 'js/**', 'vendor/**', 'icons/**'
+    }
+    into(new File(webAssetsOut, 'www'))
+}
+
+tasks.named('preBuild') {
+    dependsOn 'syncWebAssets'
+}
