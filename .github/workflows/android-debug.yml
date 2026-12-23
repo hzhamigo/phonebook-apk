@@ -1,0 +1,44 @@
+name: Build Android Debug APK
+
+# 用法：把整个项目推到 GitHub 仓库（仓库根目录需包含 phonebook/ 与本 workflow），
+# 进入 Actions → Build Android Debug APK → Run workflow，结束后在 Artifacts 下载 APK。
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'phonebook/**'
+      - '.github/workflows/android-debug.yml'
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: phonebook/android
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Build debug APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: shangzhi-haobu-debug-apk
+          path: phonebook/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+          retention-days: 30
